@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jwèt Snake Klasik</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🐍</span>
+                <h1>Jwèt Snake Klasik</h1>
+            </div>
+            <p class="subtitle">Klasik jwèt ki pa janm vye!</p>
+        </header>
+
+        <!-- Game Container -->
+        <div class="game-container">
+            <!-- Start Screen -->
+            <div class="screen start-screen" id="startScreen">
+                <div class="start-content">
+                    <div class="snake-animation">🐍</div>
+                    <h2>Byenveni nan Snake!</h2>
+                    <p class="instructions">
+                        Itilize flèch yo oswa WASD pou deplase.<br>
+                        Manje pòm wouj yo pou grandi.<br>
+                        Pa frape tèt ou oswa miray!
+                    </p>
+
+                    <div class="difficulty-selection">
+                        <h3>Chwazi Nivo:</h3>
+                        <div class="difficulty-buttons">
+                            <button class="difficulty-btn" data-speed="150">
+                                🟢 Fasil
+                            </button>
+                            <button class="difficulty-btn active" data-speed="100">
+                                🟡 Mwayen
+                            </button>
+                            <button class="difficulty-btn" data-speed="60">
+                                🔴 Difisil
+                            </button>
+                            <button class="difficulty-btn" data-speed="30">
+                                ⚫ Ekstrem
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="mode-selection">
+                        <h3>Mod Jwèt:</h3>
+                        <div class="mode-buttons">
+                            <button class="mode-btn active" data-mode="classic">
+                                📦 Classic
+                            </button>
+                            <button class="mode-btn" data-mode="borderless">
+                                🌀 Borderless
+                            </button>
+                        </div>
+                        <p class="mode-info">
+                            <span id="modeDescription">Classic: Frape miray = game over</span>
+                        </p>
+                    </div>
+
+                    <button class="btn btn-start" id="startBtn">
+                        ▶️ Kòmanse Jwe
+                    </button>
+
+                    <div class="controls-info">
+                        <div class="control-item">
+                            <span class="key">↑ ↓ ← →</span>
+                            <span>Flèch</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key">W A S D</span>
+                            <span>WASD</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key">SPACE</span>
+                            <span>Poz</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Screen -->
+            <div class="screen game-screen hidden" id="gameScreen">
+                <!-- Score Bar -->
+                <div class="score-bar">
+                    <div class="score-item">
+                        <span class="score-label">Score:</span>
+                        <span class="score-value" id="currentScore">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">High Score:</span>
+                        <span class="score-value highlight" id="highScore">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">Length:</span>
+                        <span class="score-value" id="snakeLength">3</span>
+                    </div>
+                    <button class="btn btn-pause" id="pauseBtn">⏸️ Poz</button>
+                </div>
+
+                <!-- Canvas -->
+                <div class="canvas-wrapper">
+                    <canvas id="gameCanvas"></canvas>
+                    
+                    <!-- Pause Overlay -->
+                    <div class="pause-overlay hidden" id="pauseOverlay">
+                        <div class="pause-content">
+                            <h2>⏸️ Poz</h2>
+                            <p>Peze SPACE oswa klike pou kontinye</p>
+                            <button class="btn btn-resume" id="resumeBtn">
+                                ▶️ Kontinye
+                            </button>
+                            <button class="btn btn-quit" id="quitBtn">
+                                🏠 Menu
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Controls -->
+                <div class="mobile-controls">
+                    <div class="dpad">
+                        <button class="dpad-btn up" id="btnUp">↑</button>
+                        <button class="dpad-btn left" id="btnLeft">←</button>
+                        <button class="dpad-btn down" id="btnDown">↓</button>
+                        <button class="dpad-btn right" id="btnRight">→</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Over Screen -->
+            <div class="screen gameover-screen hidden" id="gameOverScreen">
+                <div class="gameover-content">
+                    <div class="gameover-icon">💀</div>
+                    <h2>Game Over!</h2>
+                    
+                    <div class="final-score">
+                        <div class="score-display">
+                            <span class="score-label">Final Score:</span>
+                            <span class="score-number" id="finalScore">0</span>
+                        </div>
+                    </div>
+
+                    <div class="game-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon">📏</div>
+                            <div class="stat-value" id="finalLength">0</div>
+                            <div class="stat-label">Longè</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🍎</div>
+                            <div class="stat-value" id="applesEaten">0</div>
+                            <div class="stat-label">Pòm Manje</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⏱️</div>
+                            <div class="stat-value" id="timePlayed">0s</div>
+                            <div class="stat-label">Tan Jwe</div>
+                        </div>
+                    </div>
+
+                    <div class="new-record hidden" id="newRecord">
+                        <div class="trophy-icon">🏆</div>
+                        <p>Nouvo Rekò!</p>
+                    </div>
+
+                    <div class="gameover-actions">
+                        <button class="btn btn-replay" id="replayBtn">
+                            🔄 Jwe Ankò
+                        </button>
+                        <button class="btn btn-menu" id="menuBtn">
+                            🏠 Menu
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Leaderboard -->
+        <div class="leaderboard-section">
+            <h3>🏆 Top 5 High Scores</h3>
+            <div class="leaderboard" id="leaderboard">
+                <div class="no-scores">Pa gen score ankò</div>
+            </div>
+            <button class="btn btn-clear-scores" id="clearScoresBtn">
+                🗑️ Efase Scores
+            </button>
+        </div>
+
+        <footer>
+            <p>© 2026 | Christopher | All Rights Reserved</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
